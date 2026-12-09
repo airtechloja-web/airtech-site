@@ -27,7 +27,7 @@ if (constructionSignCopy && !window.matchMedia("(prefers-reduced-motion: reduce)
   constructionSignCopy.classList.add("is-revealing");
 }
 
-const galleryAsset = (path) => `${path}?v=20261126-0354`;
+const galleryAsset = (path) => `${path}?v=20261209-1540`;
 
 const productImagesByVariant = {
   casal: [
@@ -85,12 +85,12 @@ const productImagesByVariant = {
     },
     {
       src: galleryAsset("./colchao-casal-galeria-5.png"),
-      thumbnail: galleryAsset("./colchao-casal-galeria-5.png"),
+      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-5.jpg"),
       alt: "Detalhe do tecido acolchoado do colchão Airtech Springpocket",
     },
     {
       src: galleryAsset("./colchao-casal-galeria-6.png"),
-      thumbnail: galleryAsset("./colchao-casal-galeria-6.png"),
+      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-6.jpg"),
       alt: "Infográfico da tecnologia FreshTouch do colchão Airtech",
     },
   ],
