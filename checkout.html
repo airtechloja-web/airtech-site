@@ -6,11 +6,13 @@
     <meta name="description" content="Revise seu pedido e preencha seus dados para finalizar sua compra Airtech." />
     <title>Airtech - Conheça a tecnologia FreshTouch super refrescante.</title>
     <link rel="icon" href="./favicon.png" type="image/png" />
-    <link rel="stylesheet" href="./styles.css?v=26" />
-    <script type="module" src="./checkout.js?v=11"></script>
+    <link rel="stylesheet" href="./styles.css?v=30" />
+    <script type="module" src="./checkout.js?v=14"></script>
+    <script type="module" src="./cart-promo-notice.js?v=6"></script>
     <script src="./st.js"></script>
   </head>
   <body>
+    <div class="cart-promo-notice" id="cart-promo-notice" role="status" aria-live="polite" hidden></div>
     <header class="site-header">
       <div class="header-main">
         <a class="brand" href="./index.html" aria-label="Airtech — voltar à página do produto">
@@ -23,7 +25,7 @@
             <span class="cart-link__label">Carrinho</span>
             <span class="cart-count" data-cart-count>0</span>
           </a>
-          <a class="contact-link" href="https://api.whatsapp.com/send?phone=5511976221771&amp;text=Ol%C3%A1%2C%20vim%20pelo%20Site%20e%20desejo%20falar%20com%20um%20Especialista" target="_blank" rel="noreferrer">Contate-nos</a>
+          <a class="contact-link" href="https://api.whatsapp.com/send?phone=5511967221771&amp;text=Ol%C3%A1%2C%20vim%20pelo%20Site%20e%20desejo%20falar%20com%20um%20Especialista" target="_blank" rel="noreferrer">Contate-nos</a>
         </div>
       </div>
     </header>
@@ -159,6 +161,7 @@
                 <button class="checkout-next-button" id="pay-pix" type="button" disabled>Pagar no Pix</button>
                 <p class="pix-payment-status" id="pix-payment-status" role="status" aria-live="polite" hidden></p>
                 <div class="pix-payment-result" id="pix-payment-result" hidden>
+                  <img class="pix-payment-result__qr" id="pix-payment-qr" alt="QR Code Pix para pagamento" hidden />
                   <label for="pix-payment-code">Pix copia e cola</label>
                   <textarea id="pix-payment-code" readonly rows="4" aria-label="Código Pix copia e cola"></textarea>
                   <button class="checkout-next-button" id="pix-copy-code" type="button">Copiar código Pix</button>
