@@ -5,24 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Colchão Casal Molas Ensacadas Airtech Springpocket Ortobom 31x138x188."
+      content="Colchão Casal Molas Ensacadas Airtech Springpocket Ortobom 35x138x188."
     />
     <title>Airtech - Conheça a tecnologia FreshTouch super refrescante.</title>
     <link rel="icon" href="./favicon.png" type="image/png" />
-    <link rel="preconnect" href="https://product-hub-prd.madeiramadeira.com.br" />
-    <link rel="preconnect" href="https://webstore-static-assets.madeiramadeira.com.br" />
-    <link rel="stylesheet" href="./styles.css?v=21" />
-    <script src="https://cloudflare.com"></script>
-    <script type="module" src="./script.js?v=10"></script>
+    <link rel="preload" as="image" href="./colchao-casal-galeria-1.png?v=20261126-0354" />
+    <link rel="stylesheet" href="./styles.css?v=147" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./colchao3d.js?v=20261126-0349"></script>
+    <script type="module" src="./script.js?v=20261126-1846"></script>
+    <script type="module" src="./cookie-consent.js?v=20261126-1353"></script>
+    <script type="module" src="./construction-diagram.js?v=20261126-0349"></script>
+    <script type="module" src="./cart-checkout-hint.js?v=20261126-1846"></script>
+    <script type="module" src="./cart-promo-notice.js?v=20261126-0349"></script>
+    <script type="module" src="./colchao-neve.js?v=20261126-0349"></script>
+    <script type="module" src="./fresh-touch-info.js?v=20261126-2238"></script>
+    <script type="module" src="./fresh-touch-snow.js?v=20261126-2035"></script>
   </head>
   <body>
+    <div class="cart-promo-notice" id="cart-promo-notice" role="status" aria-live="polite" hidden></div>
     <div class="top-strip">
-      <div class="top-strip__marquee" aria-label="BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL">
+      <div class="top-strip__marquee" aria-label="BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL. VÁLIDA ATÉ 30/11">
         <div class="top-strip__track" aria-hidden="true">
-          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL</span></div>
-          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL</span></div>
-          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL</span></div>
-          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL</span></div>
+          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL • VÁLIDA ATÉ 30/11</span></div>
+          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL • VÁLIDA ATÉ 30/11</span></div>
+          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL • VÁLIDA ATÉ 30/11</span></div>
+          <div class="top-strip__group"><span>BLACK FRIDAY AIRTECH: FRETE GRÁTIS PARA TODO BRASIL • VÁLIDA ATÉ 30/11</span></div>
         </div>
       </div>
     </div>
@@ -38,10 +46,11 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" /></svg>
             <span class="cart-link__label">Carrinho</span>
             <span class="cart-count" data-cart-count>0</span>
+            <span class="cart-link__hint" data-cart-checkout-hint aria-hidden="true" hidden>Clique aqui para finalizar</span>
           </a>
           <a
             class="contact-link"
-            href="https://api.whatsapp.com/send?phone=5511976221771&amp;text=Ol%C3%A1%2C%20vim%20pelo%20Site%20e%20desejo%20falar%20com%20um%20Especialista"
+            href="https://api.whatsapp.com/send?phone=5511967221771&amp;text=Ol%C3%A1%2C%20vim%20pelo%20Site%20e%20desejo%20falar%20com%20um%20Especialista"
             target="_blank"
             rel="noreferrer"
           >Contate-nos</a>
@@ -50,35 +59,36 @@
     </header>
 
     <main class="page">
-      <nav class="breadcrumbs" aria-label="Escolha o tamanho do colchão">
-        <button class="category-variant" type="button" aria-pressed="false" data-variant="solteiro">Colchão Solteiro</button>
-        <span aria-hidden="true">›</span>
-        <button class="category-variant is-selected" type="button" aria-pressed="true" data-variant="casal">Colchão Casal</button>
+      <nav class="breadcrumbs" aria-label="Tamanho do colchão">
+        <span class="category-variant" data-variant="solteiro">Colchão Solteiro</span>
+        <span class="category-separator" aria-hidden="true">›</span>
+        <span class="category-variant is-selected" data-variant="casal">Colchão Casal</span>
       </nav>
 
       <section class="product-layout" aria-labelledby="product-title">
         <div class="gallery">
           <div class="gallery-thumbs" aria-label="Imagens do produto">
             <button type="button" class="thumb is-active" data-image="0" aria-label="Ver imagem 1">
-              <img src="https://product-hub-prd.madeiramadeira.com.br/998076280/images/63db6bbc-5f69-4219-b57c-8122d76e42af95b5f466standardresolution.jpg?width=256&canvas=1:1&bg-color=FFF" alt="" />
+              <img src="./colchao-casal-galeria-1.png?v=20261126-0354" alt="Colchão casal Airtech Springpocket em vista diagonal" />
             </button>
             <button type="button" class="thumb" data-image="1" aria-label="Ver imagem 2">
-              <img src="./colchao-medidas-31cm.png" alt="Colchão casal com medidas de 31 cm de altura, 138 cm de largura e 188 cm de comprimento" />
+              <img src="./colchao-casal-galeria-2.png?v=20261126-0354" alt="Vista frontal do colchão casal Airtech Springpocket" />
             </button>
           </div>
           <div class="hero-image-wrap">
-            <span class="sale-tag">Ofertas Black</span>
-            <button type="button" class="gallery-arrow gallery-arrow--prev" aria-label="Imagem anterior">‹</button>
+            <button type="button" class="gallery-arrow gallery-arrow--prev" aria-label="Imagem anterior"><span aria-hidden="true">‹</span></button>
             <img
               class="hero-image"
-              src="https://product-hub-prd.madeiramadeira.com.br/998076280/images/63db6bbc-5f69-4219-b57c-8122d76e42af95b5f466standardresolution.jpg"
+              src="./colchao-casal-galeria-1.png?v=20261126-0354"
               alt="Colchão casal Ortobom Airtech Springpocket"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
             />
-            <button type="button" class="gallery-arrow gallery-arrow--next" aria-label="Próxima imagem">›</button>
+            <button type="button" class="gallery-arrow gallery-arrow--next" aria-label="Próxima imagem"><span aria-hidden="true">›</span></button>
             <span class="image-count">1/2</span>
             <div class="gallery-fresh-touch" aria-label="Tecnologia FreshTouch">
               <span class="gallery-fresh-touch__snow" aria-hidden="true">
-                <i></i><i></i><i></i><i></i><i></i><i></i>
               </span>
               <span class="gallery-fresh-touch__symbol" aria-hidden="true">
                 <svg class="gallery-fresh-touch__icon" viewBox="0 0 24 24">
@@ -93,18 +103,16 @@
         <div class="product-info">
           <div class="product-heading">
             <div>
-              <h1 id="product-title">Colchão Casal Molas Ensacadas Airtech Springpocket Ortobom 31x138x188</h1>
+              <h1 id="product-title">Colchão Casal Molas Ensacadas Airtech Springpocket Ortobom 35x138x188</h1>
               <div class="product-meta">
-                <span class="product-label">Ofertas Black</span>
-                <span class="product-id">ID: 998076280</span>
                 <div class="variant-options" role="group" aria-label="Tamanho do colchão">
                   <button class="variant-option" type="button" aria-pressed="false" data-variant="solteiro">
                     <strong>Solteiro</strong>
-                    <span>31 x 88 x 188 cm</span>
+                    <span>35 x 88 x 188 cm</span>
                   </button>
                   <button class="variant-option is-selected" type="button" aria-pressed="true" data-variant="casal">
                     <strong>Casal</strong>
-                    <span>31 x 188 x 138 cm</span>
+                    <span>35 x 188 x 138 cm</span>
                   </button>
                 </div>
               </div>
@@ -113,175 +121,211 @@
 
           <div class="purchase-card">
             <div class="price-block">
-              <div class="old-price"><span class="old-price__value">R$ 1.999,91</span> <span class="discount">↓ 65%</span></div>
-              <div class="pix-price"><span class="pix-price__value">R$ 690,90</span> <span>à vista no Pix <b>(13% OFF)</b></span></div>
+              <div class="old-price"><span class="old-price__value">R$ 1.999,91</span> <span class="discount">↓ 75%</span></div>
+              <div class="pix-price"><span class="pix-price__value">R$ 499,90</span> <span>à vista no Pix <b>(13% OFF)</b></span></div>
               <p class="installments">ou em até <strong>3x</strong> sem juros</p>
               <button class="add-to-cart-button" id="add-to-cart" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" /><path d="M13 5v6m-3-3h6" /></svg>
                 Adicionar ao carrinho
               </button>
               <p class="cart-feedback" id="cart-feedback" role="status" hidden></p>
-              <div class="trust-badges">
-                <div class="secure-environment">
-                  <svg class="secure-environment__icon" viewBox="0 0 36 40" aria-hidden="true">
-                    <path class="secure-environment__shield" d="M18 2.5 32 8v10.2c0 8.4-5.7 15.1-14 19.1C9.7 33.3 4 26.6 4 18.2V8L18 2.5Z" />
-                    <path class="secure-environment__inner-shield" d="M18 6.1 28.5 10v8.1c0 6.7-4.2 12.1-10.5 15.6C11.7 30.2 7.5 24.8 7.5 18.1V10L18 6.1Z" />
-                    <path class="secure-environment__check" d="m12.2 19.2 4 4 8-8" />
-                  </svg>
-                  <span>AMBIENTE 100% SEGURO</span>
-                </div>
-                <div class="shipping-promise">
-                  <svg class="shipping-promise__icon" viewBox="0 0 32 24" aria-hidden="true">
-                    <path d="M1 3a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v3h4.2a2 2 0 0 1 1.6.8l3.8 5a2 2 0 0 1 .4 1.2V18a2 2 0 0 1-2 2h-2.2a4.2 4.2 0 0 1-8.1 0h-6.1a4.2 4.2 0 0 1-8.1 0H3a2 2 0 0 1-2-2V3Zm3 1v13h1.2a4.2 4.2 0 0 1 7.7 0H19V4H4Zm18 5v8h1.2a4.2 4.2 0 0 1 7.7 0H30v-4.3L26.8 9H22Zm-15.7 9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm16 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z" />
-                  </svg>
-                  <span>Entrega para<br />todo o Brasil</span>
-                </div>
-                <div class="reputation-badge">
-                  <svg class="reputation-badge__icon" viewBox="0 0 40 40" aria-hidden="true">
-                    <path d="m20 1.5 4.1 3 5-.9 2.5 4.5 4.9 1.6-.1 5.1 3.1 4.1-3.2 4 .1 5.2-4.9 1.6-2.5 4.5-5-.9-4 3-4.1-3-5 .9-2.5-4.5-4.9-1.6.1-5.1-3.1-4.1 3.2-4-.1-5.2 4.9-1.6 2.5-4.5 5 .9L20 1.5Z" />
-                    <path class="reputation-badge__check" d="m12.5 20.2 5 5 10-10" />
-                  </svg>
-                  <span><strong>RECLAME AQUI</strong><small>Reputação muito boa</small></span>
-                </div>
-                <div class="mercado-envios-badge" aria-label="Entrega realizada pelo Mercado Envios">
-                  <img class="mercado-envios-logo" src="./mercado-envios-logo.png" alt="Mercado Envios" />
-                </div>
-              </div>
+            </div>
+          </div>
+          <div class="trust-badges">
+            <div class="secure-environment">
+              <svg class="secure-environment__icon" viewBox="0 0 36 40" aria-hidden="true">
+                <path class="secure-environment__shield" d="M18 2.5 32 8v10.2c0 8.4-5.7 15.1-14 19.1C9.7 33.3 4 26.6 4 18.2V8L18 2.5Z" />
+                <path class="secure-environment__inner-shield" d="M18 6.1 28.5 10v8.1c0 6.7-4.2 12.1-10.5 15.6C11.7 30.2 7.5 24.8 7.5 18.1V10L18 6.1Z" />
+                <path class="secure-environment__check" d="m12.2 19.2 4 4 8-8" />
+              </svg>
+              <span>AMBIENTE 100% SEGURO</span>
+            </div>
+            <div class="shipping-promise">
+              <svg class="shipping-promise__icon" viewBox="0 0 32 24" aria-hidden="true">
+                <path d="M1 3a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v3h4.2a2 2 0 0 1 1.6.8l3.8 5a2 2 0 0 1 .4 1.2V18a2 2 0 0 1-2 2h-2.2a4.2 4.2 0 0 1-8.1 0h-6.1a4.2 4.2 0 0 1-8.1 0H3a2 2 0 0 1-2-2V3Zm3 1v13h1.2a4.2 4.2 0 0 1 7.7 0H19V4H4Zm18 5v8h1.2a4.2 4.2 0 0 1 7.7 0H30v-4.3L26.8 9H22Zm-15.7 9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm16 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z" />
+              </svg>
+              <span>Entrega para<br />todo o Brasil</span>
+            </div>
+            <div class="reputation-badge">
+              <svg class="reputation-badge__icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="m20 1.5 4.1 3 5-.9 2.5 4.5 4.9 1.6-.1 5.1 3.1 4.1-3.2 4 .1 5.2-4.9 1.6-2.5 4.5-5-.9-4 3-4.1-3-5 .9-2.5-4.5-4.9-1.6.1-5.1-3.1-4.1 3.2-4-.1-5.2 4.9-1.6 2.5-4.5 5 .9L20 1.5Z" />
+                <path class="reputation-badge__check" d="m12.5 20.2 5 5 10-10" />
+              </svg>
+              <span><strong>RECLAME AQUI</strong><small>Reputação muito boa</small></span>
+            </div>
+            <div class="mercado-envios-badge" aria-label="Entrega realizada pelo Mercado Envios">
+              <img class="mercado-envios-logo" src="./mercado-envios-logo.png" alt="Mercado Envios" />
             </div>
           </div>
 
         </div>
+        <div class="trust-badges-spacer">
+          <div class="trust-badges-spacer__scene">
+            <img class="trust-badges-spacer__image" src="./colchao-ambiente-promocional.png?v=20261126-0349" alt="" />
+            <canvas class="trust-badges-spacer__snow" aria-hidden="true"></canvas>
+            <div class="trust-badges-spacer__logo" role="img" aria-label="Airtech Springpocket">
+              <span class="trust-badges-spacer__logo-airtech">AIRTECH</span>
+              <span class="trust-badges-spacer__logo-springpocket">SPRINGPOCKET</span>
+            </div>
+            <button class="gallery-fresh-touch trust-badges-spacer__fresh-touch" id="fresh-touch-toggle" type="button" aria-expanded="false" aria-controls="fresh-touch-info" aria-label="FreshTouch — mostrar informações sobre a tecnologia">
+              <span class="gallery-fresh-touch__snow" aria-hidden="true">
+              </span>
+              <span class="gallery-fresh-touch__symbol" aria-hidden="true">
+                <svg class="gallery-fresh-touch__icon" viewBox="0 0 24 24">
+                  <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M8.5 4l3.5 3.5L15.5 4M8.5 20l3.5-3.5 3.5 3.5M3 11l4.8 1-1.3 4.7M21 13l-4.8-1 1.3-4.7M3 13l4.8-1-1.3-4.7M21 11l-4.8 1 1.3 4.7" />
+                </svg>
+              </span>
+              <span>FreshTouch</span>
+              <svg class="trust-badges-spacer__fresh-touch-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3.5 6 4.5 4.5L12.5 6" />
+              </svg>
+            </button>
+          </div>
+          <section class="fresh-touch-info" id="fresh-touch-info" aria-labelledby="fresh-touch-info-title" hidden>
+            <h2 class="sr-only" id="fresh-touch-info-title">Tecnologia FreshTouch</h2>
+            <article class="fresh-touch-info__item">
+              <h3><span aria-hidden="true">⦁</span> O QUE É O TECIDO FRESH TOUCH?</h3>
+              <p>É uma tecnologia têxtil de termorregulação natural que une fibras de <strong>Lyocell</strong> (celulose de eucalipto), <strong>minerais naturais</strong> (como jade ou mica) e <strong>Bio-PCMs</strong> (microcápsulas de óleos vegetais) para proporcionar frescor contínuo e controle ativo de temperatura e umidade durante o sono.</p>
+            </article>
+            <article class="fresh-touch-info__item">
+              <h3><span aria-hidden="true">⦁</span> COMO ELE É FEITO? (O PROCEDIMENTO TÉCNICO)</h3>
+              <p>Diferente de tecidos comuns que recebem apenas produtos químicos por cima, essa tecnologia é fundida dentro da própria fibra antes mesmo de o fio ser fabricado. A polpa de madeira é dissolvida e misturada a nanopartículas de minerais e microcápsulas de óleos vegetais (coco, palma ou soja), garantindo que o efeito refrescante faça parte da estrutura do fio e nunca saia nas lavagens.</p>
+            </article>
+            <article class="fresh-touch-info__item">
+              <h3><span aria-hidden="true">⦁</span> POR QUE ESSA COMBINAÇÃO É USADA?</h3>
+              <p>Cada elemento resolve um problema térmico diferente durante a noite:</p>
+              <ul>
+                <li><strong>Minerais:</strong> Puxam o calor da pele rapidamente no primeiro contato, gerando frescor imediato.</li>
+                <li><strong>Bio-PCMs:</strong> Absorvem o excesso de calor do corpo durante a noite para evitar o superaquecimento e devolvem esse calor suavemente se o quarto esfriar.</li>
+                <li><strong>Lyocell:</strong> Absorve até 50% mais vapor de suor que o algodão e o evapora rapidamente, mantendo a cama sempre seca.</li>
+              </ul>
+            </article>
+            <article class="fresh-touch-info__item">
+              <h3><span aria-hidden="true">⦁</span> QUAL A DIFERENÇA DE UM TECIDO SOFISTICADO PARA UM GENÉRICO?</h3>
+              <p>Tecidos refrescantes genéricos são feitos de poliéster (plástico) com um banho químico superficial que retém o suor e perde o efeito após pouco tempo de uso. Já o <strong>Lyocell com Minerais e Bio-PCM</strong> oferece respirabilidade real, ação antibacteriana natural, toque sustentável e durabilidade permanente, pois a tecnologia está dentro do fio.</p>
+            </article>
+            <article class="fresh-touch-info__item">
+              <h3><span aria-hidden="true">⦁</span> O QUE MUDA NA SENSAÇÃO AO DEITAR?</h3>
+              <p>Enquanto um tecido comum esquenta rápido, abafa e deixa a sensação de lençol úmido no meio da noite, o <strong>Fresh Touch em Lyocell com Minerais e Bio-PCM</strong> entrega um toque sedoso, seco e fresco do momento em que você deita até a hora de acordar, eliminando os picos de calor e melhorando a qualidade do sono.</p>
+            </article>
+          </section>
+        </div>
       </section>
 
-      <section class="product-details" aria-label="Especificações e garantia do colchão">
-        <details class="product-details__item">
-          <summary>Especificação completa</summary>
-          <dl class="product-details__table">
-            <div>
-              <dt>Composição do produto</dt>
-              <dd>Tampo em malha e faixa lateral em camurça</dd>
-            </div>
-            <div>
-              <dt>Instruções de cuidado</dt>
-              <dd>Não coloque seu colchão sobre estrado inteiriço, exceto se utilizado sobre um box. Para melhor durabilidade, utilize um box Ortobom. Mantenha-o sempre limpo. Não utilize ferro de passar roupas, secador de cabelos ou outra fonte de calor ou vapor sobre o colchão. Para melhor conservação, utilize sempre um protetor de colchão Ortobom. Nunca dobre ou amasse o colchão. A cada 3 meses, gire o colchão lateralmente e de baixo para cima, exceto nos colchões com tecnologia No Turn.</dd>
-            </div>
-            <div>
-              <dt>Tipo de colchão</dt>
-              <dd>Molas + Camada de Suporte + Espuma</dd>
-            </div>
-            <div>
-              <dt>Tipos de mola</dt>
-              <dd>Superpocket</dd>
-            </div>
-            <div>
-              <dt>Densidade</dt>
-              <dd>D33</dd>
-            </div>
-            <div>
-              <dt>Tamanho</dt>
-              <dd>Solteiro | Casal</dd>
-            </div>
-            <div>
-              <dt>Suporte de peso</dt>
-              <dd>Até 200 kg</dd>
-            </div>
-          </dl>
-        </details>
-        <details class="product-details__item">
-          <summary>Garantia</summary>
-          <dl class="product-details__table">
-            <div>
-              <dt>Garantia Ortobom</dt>
-              <dd>90 dias</dd>
-            </div>
-            <div>
-              <dt>Garantia de molas</dt>
-              <dd>12 meses</dd>
-            </div>
-          </dl>
-          <p class="product-details__note">Consulte as condições de garantia do produto no certificado que acompanha o colchão.</p>
-        </details>
-        <details class="product-details__item">
-          <summary>Descrição</summary>
-          <div class="product-details__description">
-            <h2>AIRTECH SPRING POCKET</h2>
-            <h3>Uma experiência de conforto que faz você se sentir nas nuvens.</h3>
-            <p>Imagine deitar e sentir o corpo envolvido por uma superfície macia, agradável e com um toque refrescante. O colchão AIRTECH SPRING POCKET foi desenvolvido para transformar suas noites em uma experiência de conforto e relaxamento.</p>
-            <p>Seu grande diferencial começa na malha com tecnologia <strong>Fresh Touch</strong>, desenvolvida para proporcionar uma agradável sensação de frescor e um toque suave ao contato com a pele. Uma experiência sensorial que transmite leveza desde o primeiro instante, como a sensação de descansar sobre as nuvens.</p>
-            <p>Sua superfície acolchoada complementa essa experiência, oferecendo um toque macio e convidativo. Cada detalhe foi pensado para proporcionar uma sensação de aconchego, tornando a hora de dormir um dos momentos mais agradáveis do seu dia.</p>
-            <p><strong>Mais do que um colchão, um convite para sentir o verdadeiro prazer de descansar.</strong></p>
-            <h3>O que torna essa experiência especial?</h3>
-            <ul>
-              <li><strong>Tecnologia Fresh Touch:</strong> malha com toque refrescante e sensação agradável de frescor.</li>
-              <li><strong>Toque macio e delicado:</strong> uma superfície acolhedora que proporciona uma experiência sensorial diferenciada.</li>
-              <li><strong>Aconchego desde o primeiro contato:</strong> acabamento acolchoado que transmite uma sensação de suavidade e conforto.</li>
-              <li><strong>Design sofisticado:</strong> acabamento cuidadosamente desenvolvido para unir beleza e conforto.</li>
-            </ul>
-            <h3>Dimensões</h3>
-            <ul>
-              <li>Altura: 31 cm</li>
-              <li>Comprimento: 188 cm</li>
-              <li>Largura: <span data-description-width>138 cm (casal)</span></li>
-            </ul>
-            <p class="product-details__description-closing"><strong>AIRTECH SPRING POCKET — Descubra como é dormir nas nuvens.</strong></p>
+      <section class="product-construction">
+        <div class="product-construction__stage" data-construction-stage role="group" aria-label="Modelo 3D das camadas do colchão; use os botões à esquerda para selecionar uma camada">
+          <div class="product-construction__sign" aria-label="Visualize seu colchão">
+            <span>EXPERIÊNCIA AIRTECH <i aria-hidden="true">|</i> VISUALIZE SEU COLCHÃO</span>
           </div>
-        </details>
+          <div class="product-construction__scene" data-construction-scene>
+            <div class="product-construction__scene-glow" aria-hidden="true"></div>
+            <div class="product-construction__hotspots" aria-label="Selecionar camada do colchão">
+              <button class="product-construction__layer is-selected" type="button" data-layer="fresh-touch" aria-label="Ver camada Tecido FreshTouch" aria-pressed="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 18.1h11.2a4.1 4.1 0 0 0 .3-8.2 6.1 6.1 0 0 0-11.7-.8 4.5 4.5 0 0 0 .2 9Z"/></svg></span><strong>Tecido FreshTouch</strong></button>
+              <button class="product-construction__layer" type="button" data-layer="comfort-d33" aria-label="Ver camada Conforto D33" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 8.4 2.4-2.7a2 2 0 0 1 1.5-.7h7.2a2 2 0 0 1 1.5.7l2.4 2.7v5.8a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V8.4Z"/><path d="M4.7 8.5h14.6M5 11h14"/></svg></span><strong>Conforto D33</strong></button>
+              <button class="product-construction__layer" type="button" data-layer="springs" aria-label="Ver Molas Superpocket" aria-pressed="false"><span aria-hidden="true"></span><strong>Molas ensacadas</strong></button>
+            </div>
+          </div>
+        </div>
       </section>
+
+      <div class="fabric-banner-item">
+        <a class="fabric-banner" href="./tecido.html" aria-label="Conheça os detalhes da tecnologia FreshTouch">
+          <span class="fabric-banner__glow" aria-hidden="true"></span>
+          <img class="fabric-banner__image" src="./banner-detalhes-tecido-v2.png" alt="" loading="lazy" decoding="async" />
+        </a>
+      </div>
+
+      <div class="fabric-banner-item">
+        <a class="fabric-banner" href="./espuma.html" aria-label="Conheça os detalhes das camadas de espuma">
+          <span class="fabric-banner__glow" aria-hidden="true"></span>
+          <img class="fabric-banner__image" src="./banner-detalhes-espuma.png" alt="" loading="lazy" decoding="async" />
+        </a>
+      </div>
+
+      <div class="fabric-banner-item">
+        <a class="fabric-banner fabric-banner--springs" href="./molas.html" aria-label="Conheça os detalhes das molas Superpocket">
+          <span class="fabric-banner__glow" aria-hidden="true"></span>
+          <img class="fabric-banner__image" src="./banner-detalhes-molas-escuro.png" alt="" loading="lazy" decoding="async" />
+        </a>
+      </div>
 
       <section class="reviews-section" aria-label="Avaliações de clientes">
-        <div class="reviews-summary" aria-label="Nota média 4,5 de 5, baseada em 22 avaliações">
+        <div class="reviews-summary" aria-label="Nota média 4,5 de 5, baseada em 24 avaliações">
           <span class="reviews-stars" aria-hidden="true">★★★★◐</span>
           <strong>4,5 de 5</strong>
-          <span>22 avaliações globais</span>
         </div>
         <h3 class="reviews-subtitle">Melhores avaliações</h3>
-        <div class="review-list" role="region" aria-label="Avaliações de clientes; deslize para ver mais" tabindex="0">
+        <div class="review-carousel">
+          <div class="review-list" id="customer-reviews" role="region" aria-roledescription="carrossel" aria-label="Avaliações de clientes; deslize para ver mais" tabindex="0">
           <article class="review-card">
             <div class="review-author"><span class="review-avatar" aria-hidden="true">P</span><strong>Patry</strong></div>
             <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
-            <h4>Conforto que vale a pena</h4>
-            <p class="review-date">Avaliado no Brasil em 15 de julho de 2026</p>
-            <p class="review-text">A cliente conta que gostou muito do conforto do colchão e considera que ele vale o investimento.</p>
+            <p class="review-text">Cara, sem palavras pra esse colchão e essa empresa. Meu colchão chegou antes do prazo e veio tudo certinho, sem nenhum defeito.</p>
+            <img class="review-card__photo" src="./review-colchao-1.png" alt="Colchão Airtech Springpocket em quarto, foto da avaliação de Patry" loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 12 de outubro de 2026</p>
           </article>
           <article class="review-card">
             <div class="review-author"><span class="review-avatar" aria-hidden="true">F</span><strong>Francielle Santos</strong></div>
             <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
-            <h4>Leve e um pouco firme</h4>
-            <p class="review-date">Avaliado no Brasil em 1 de junho de 2026</p>
-            <p class="review-text">A avaliação destaca que o colchão é leve e um pouco firme, e recomenda considerar uma base adequada.</p>
+            <p class="review-text">Por aqui está mais que aprovado. Tecido bem fresquinho e espuma e mola muito confortável. AMEI, NOTA 10. 🤩</p>
+            <img class="review-card__photo" src="./review-colchao-2.png" alt="Colchão Airtech Springpocket em quarto, foto da avaliação de Francielle Santos" loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 20 de outubro de 2026</p>
           </article>
           <article class="review-card">
             <div class="review-author"><span class="review-avatar" aria-hidden="true">A</span><strong>Anette R.</strong></div>
             <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
-            <h4>Boa qualidade</h4>
-            <p class="review-date">Avaliado no Brasil em 24 de janeiro de 2026</p>
-            <p class="review-text">A cliente elogia a qualidade do produto e demonstra satisfação com a compra.</p>
+            <p class="review-text">Nota 10 esse colchão. Eu que sou do litoral senti bastante diferença nesse tecido, realmente refresca mesmo. Top.</p>
+            <img class="review-card__photo" src="./review-colchao-3.png" alt="Colchão Airtech Springpocket em quarto, foto da avaliação de Anette R." loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 2 de novembro de 2026</p>
           </article>
           <article class="review-card">
-            <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><strong>Maria helena R De lima</strong></div>
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">M</span><strong>Maria Helena de Lima</strong></div>
             <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
-            <h4>colchão confortável</h4>
-            <p class="review-date">Avaliado no Brasil em 8 de janeiro de 2026</p>
-            <p class="review-text">O colchão é bom e confortável!</p>
+            <p class="review-text">Chegou tudo certinho. Amei o conforto. Pra quem tem problema na coluna, ele é muito bom, alivia bastante e alinha as costas. Amei!</p>
+            <img class="review-card__photo" src="./review-colchao-4.png" alt="Colchão Airtech Springpocket em quarto, foto da avaliação de Maria Helena R. de Lima" loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 14 de novembro de 2026</p>
           </article>
           <article class="review-card">
             <div class="review-author"><span class="review-avatar" aria-hidden="true">L</span><strong>Larissa</strong></div>
             <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
-            <h4>Super confortável, ótimo custo benefício!</h4>
-            <p class="review-date">Avaliado no Brasil em 31 de julho de 2025</p>
-            <p class="review-text">Comprei e chegou 10 dias após a compra, ou seja, com 1 mês de antecedência da data prevista para a chegada, estou muito feliz!!! 🥹😁</p>
+            <p class="review-text">Comprei para os pequenos. Quem disse que querem dormir fora agora? Kkkkk.</p>
+            <img class="review-card__photo" src="./review-colchao-5.png" alt="Dois colchões Airtech Springpocket em quarto, foto da avaliação de Larissa" loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 20 de novembro de 2026</p>
           </article>
-        </div>
-        <div class="review-controls" aria-label="Navegação entre avaliações">
-          <button class="review-control review-control--previous" type="button" aria-label="Avaliação anterior" disabled>‹</button>
-          <button class="review-control review-control--next" type="button" aria-label="Próxima avaliação">›</button>
+          <article class="review-card">
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">R</span><strong>Rafael Antunes</strong></div>
+            <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
+            <p class="review-text">Já peguei o meu de solteiro e tô amando esse colchão, show de bola. 👍</p>
+            <img class="review-card__photo" src="./review-colchao-6.png" alt="Colchão solteiro Airtech Springpocket em quarto, foto da avaliação de Rafael Antunes" loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 21 de novembro de 2026</p>
+          </article>
+          <article class="review-card">
+            <div class="review-author"><span class="review-avatar" aria-hidden="true">A</span><strong>Ana Caroline</strong></div>
+            <div class="review-rating"><span class="reviews-stars" aria-label="5 de 5 estrelas">★★★★★</span><span>Compra verificada</span></div>
+            <p class="review-text">Eu amei esse colchão, cara, ainda mais eu que sou azarada pra essas coisas de compra na internet. Mas graças a Deus chegou mesmo, pessoal foi bem cuidadoso na entrega. Muito bom, recomendo. 🙏</p>
+            <img class="review-card__photo" src="./review-colchao-7.png" alt="Colchão Airtech Springpocket em quarto, foto da avaliação de Ana Caroline" loading="lazy" decoding="async" />
+            <p class="review-date">Avaliado no Reclame Aqui em 22 de novembro de 2026</p>
+          </article>
+          </div>
+          <div class="review-controls" aria-label="Navegação entre avaliações">
+            <button class="review-control review-control--previous" type="button" aria-label="Avaliação anterior" aria-controls="customer-reviews" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <button class="review-control review-control--next" type="button" aria-label="Próxima avaliação" aria-controls="customer-reviews">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
         </div>
       </section>
 
     </main>
 
     <section class="certifications" aria-labelledby="certifications-title">
-      <h2 id="certifications-title">Certificações e reconhecimentos</h2>
+      <header class="certifications__heading">
+        <span class="certifications__eyebrow"><span aria-hidden="true"></span> QUALIDADE RECONHECIDA</span>
+        <h2 id="certifications-title">Certificações e reconhecimentos</h2>
+        <p>Excelência comprovada em cada detalhe.</p>
+      </header>
       <div class="cert-carousel">
         <button class="cert-control cert-control--previous" type="button" aria-label="Certificado anterior" disabled>‹</button>
         <div class="cert-carousel__viewport" role="region" aria-label="Certificações e reconhecimentos; use as setas para navegar">
@@ -331,20 +375,85 @@
             <img src="./airtech-logo.png" alt="" />
             <span>Airtech</span>
           </a>
-          <span class="brand-footer__original"><strong>®</strong> Produto original Airtech</span>
+          <span class="brand-footer__original">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v5.9c0 5-3.3 8.9-8 11.3-4.7-2.4-8-6.3-8-11.3V6l8-3.2Z" /><path d="m8.6 12.1 2.2 2.2 4.7-4.8" /></svg>
+            <span>Produto original Airtech</span>
+          </span>
         </div>
         <a class="brand-footer__about" href="./sobre-nos.html">Sobre nós <span aria-hidden="true">→</span></a>
-        <div class="brand-footer__assurances" aria-label="Garantia e devolução">
-          <div class="brand-footer__assurance">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 33 8v10c0 8-5.3 14.4-13 18-7.7-3.6-13-10-13-18V8l13-5Z" /><path d="m13.5 20 4.2 4.2L27 15" /></svg>
-            <span><strong>Garantia Ortobom</strong><small>90 dias no produto e 12 meses nas molas</small></span>
+        <section class="brand-footer__assurances brand-footer__assurances--orbits" aria-label="Selos de confiança Airtech, incluindo devolução em até 7 dias">
+          <div class="brand-footer__trust-orbit">
+            <span class="brand-footer__trust-orbit-mark brand-footer__trust-orbit-mark--secure" aria-hidden="true">
+              <svg class="brand-footer__trust-icon brand-footer__trust-icon--secure" viewBox="0 0 48 48">
+                <path class="brand-footer__trust-icon-fill" d="M24 5.5 37 10.6v10.1c0 8.4-5.2 15.4-13 20-7.8-4.6-13-11.6-13-20V10.6L24 5.5Z" />
+                <path d="M24 5.5 37 10.6v10.1c0 8.4-5.2 15.4-13 20-7.8-4.6-13-11.6-13-20V10.6L24 5.5Z" />
+                <path class="brand-footer__trust-icon-detail" d="M24 10.2 32.5 13.5v7.2c0 5.9-3.1 10.8-8.5 14.5-5.4-3.7-8.5-8.6-8.5-14.5v-7.2l8.5-3.3Z" />
+                <path class="brand-footer__trust-icon-accent" d="m18.7 22.9 3.6 3.6 7.2-7.3" />
+                <path class="brand-footer__trust-icon-detail" d="M18 32.2h12" />
+              </svg>
+            </span>
+            <strong>Ambiente seguro</strong>
+            <small>Compra 100% protegida</small>
           </div>
-          <div class="brand-footer__assurance">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 13h20a7 7 0 0 1 0 14H13" /><path d="m16 20-7 7 7 7M32 9v8m-4-4h8" /></svg>
-            <span><strong>7 dias para devolução e reembolso</strong><small>Prazo contado a partir do recebimento do pedido</small></span>
+          <div class="brand-footer__trust-orbit">
+            <span class="brand-footer__trust-orbit-mark brand-footer__trust-orbit-mark--delivery" aria-hidden="true">
+              <svg class="brand-footer__trust-icon brand-footer__trust-icon--delivery" viewBox="0 0 48 48">
+                <path class="brand-footer__trust-icon-fill" d="M5.5 13.5h23v19h-23zM28.5 20h7l6.5 7.3v5.2h-13.5z" />
+                <path d="M5.5 13.5h23v19h-23zM28.5 20h7l6.5 7.3v5.2h-13.5z" />
+                <path class="brand-footer__trust-icon-accent-fill" d="M32.5 22.7h2.1l4.3 4.8h-6.4z" />
+                <path class="brand-footer__trust-icon-detail" d="M32.5 22.7h2.1l4.3 4.8h-6.4zM8.8 17.3h15.8" />
+                <path class="brand-footer__trust-icon-accent" d="M12 17.3h3.8M3.5 23.5h-2M3.5 27.5h-2" />
+                <circle class="brand-footer__trust-icon-wheel" cx="13" cy="34" r="4.3" />
+                <circle class="brand-footer__trust-icon-wheel" cx="35.5" cy="34" r="4.3" />
+                <circle class="brand-footer__trust-icon-wheel-center" cx="13" cy="34" r="1.25" />
+                <circle class="brand-footer__trust-icon-wheel-center" cx="35.5" cy="34" r="1.25" />
+                <path class="brand-footer__trust-icon-detail" d="M28.5 30.5H17.2" />
+              </svg>
+            </span>
+            <strong>Entrega nacional</strong>
+            <small>Para todo o Brasil</small>
           </div>
-          <p class="brand-footer__assurance-note">Consulte o atendimento para orientações sobre como solicitar. Aplicam-se as condições legais.</p>
-        </div>
+          <div class="brand-footer__trust-orbit">
+            <span class="brand-footer__trust-orbit-mark brand-footer__trust-orbit-mark--service" aria-hidden="true">
+              <svg class="brand-footer__trust-icon brand-footer__trust-icon--service" viewBox="0 0 48 48">
+                <path class="brand-footer__trust-icon-fill" d="M8 8.5h24.5a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-8l-8.5 7v-7H8a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" />
+                <path d="M8 8.5h24.5a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-8l-8.5 7v-7H8a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" />
+                <path class="brand-footer__trust-icon-detail" d="M11 14.5h18.5" />
+                <circle class="brand-footer__trust-icon-accent-fill" cx="14" cy="21" r="1.5" />
+                <circle class="brand-footer__trust-icon-accent-fill" cx="20" cy="21" r="1.5" />
+                <circle class="brand-footer__trust-icon-accent-fill" cx="26" cy="21" r="1.5" />
+                <path class="brand-footer__trust-icon-accent-fill" d="M30 27h7.5a4 4 0 0 1 4 4v2.5a4 4 0 0 1-4 4h-2.7l-4.3 3v-3h-.5a4 4 0 0 1-4-4v-1" />
+                <path class="brand-footer__trust-icon-accent" d="M30 27h7.5a4 4 0 0 1 4 4v2.5a4 4 0 0 1-4 4h-2.7l-4.3 3v-3h-.5a4 4 0 0 1-4-4v-1" />
+                <circle class="brand-footer__trust-icon-service-dot" cx="32" cy="32" r=".65" />
+                <circle class="brand-footer__trust-icon-service-dot" cx="35" cy="32" r=".65" />
+                <circle class="brand-footer__trust-icon-service-dot" cx="38" cy="32" r=".65" />
+              </svg>
+            </span>
+            <strong>Reclame Aqui</strong>
+            <small>Ótima reputação no Reclame Aqui</small>
+          </div>
+          <div class="brand-footer__trust-orbit">
+            <span class="brand-footer__trust-orbit-mark brand-footer__trust-orbit-mark--brand" aria-hidden="true">
+              <img src="./mercado-envios-logo.png" alt="" />
+            </span>
+            <strong>Mercado Livre</strong>
+            <small>Transportadora parceira responsável</small>
+          </div>
+          <div class="brand-footer__trust-orbit">
+            <span class="brand-footer__trust-orbit-mark brand-footer__trust-orbit-mark--returns" aria-hidden="true">
+              <svg class="brand-footer__trust-icon brand-footer__trust-icon--returns" viewBox="0 0 48 48">
+                <circle class="brand-footer__returns-ring" cx="24" cy="24" r="18" />
+                <circle class="brand-footer__returns-ring-inner" cx="24" cy="24" r="14.5" />
+                <path class="brand-footer__returns-arrow" d="M34.2 12.3a15 15 0 0 1 4.4 10.1" />
+                <path class="brand-footer__returns-arrowhead" d="m34.1 17.4.3 5.2 4.8-1.8" />
+                <text class="brand-footer__returns-number" x="24" y="30" text-anchor="middle">7</text>
+                <text class="brand-footer__returns-days" x="24" y="36" text-anchor="middle">DIAS</text>
+              </svg>
+            </span>
+            <strong>Devolvemos seu produto</strong>
+            <small>Em até 7 dias</small>
+          </div>
+        </section>
         <p class="brand-footer__copyright">© 2026 Airtech. Todos os direitos reservados.</p>
       </div>
     </footer>
