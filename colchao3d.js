@@ -1,6 +1,6 @@
 /*
  * colchao3d.js — colchão de camadas em 3D (three.js r128, global THREE).
- * Uso:  Colchao3D.mount('#colchao-3d', { fallbackImage: 'img/colchao.png' });
+ * Uso:  Colchao3D.mount('#colchao-3d', { fallbackImage: './colchao-freshtouch.jpg' });
  * Texturas reais ficam na pasta tex/ (recortes das fotos). Passe { textures: {...} } para mudar os caminhos.
  * O container precisa ter altura definida (ex.: height:70vh) e fica com fundo transparente,
  * então a sua área azul aparece por trás. Arraste para girar; duplo clique ou botão explode/monta.
@@ -121,7 +121,7 @@
     var cvs = renderer.domElement;
     cvs.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab';
     el.appendChild(cvs);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
     renderer.toneMapping = T3.NoToneMapping;
     renderer.outputEncoding = T3.sRGBEncoding;
     var an = renderer.capabilities.getMaxAnisotropy();
@@ -140,7 +140,7 @@
     var rimL = new T3.DirectionalLight(0x7fd0ff, 0.5); rimL.position.set(-4, 2, -6); scene.add(rimL);
 
     /* texturas reais (recortes das suas fotos); se não carregarem, ficam as procedurais */
-    var TEX = Object.assign({ top: 'tex/top.jpg', topBump: 'tex/top_bump.jpg', sideTop: 'tex/side_top.jpg', sideBase: 'tex/side_base.jpg', foamCyan: 'tex/foam_cyan.jpg', foamPurple: 'tex/foam_purple.jpg' }, opts.textures || {});
+    var TEX = Object.assign({ top: 'tex/top.jpg', topBump: 'tex/top_bump.jpg', sideTop: 'tex/side_top.jpg', sideBase: 'tex/side_base.jpg' }, opts.textures || {});
     var loader = new T3.TextureLoader();
     function photo(url, fn) { if (!url) return; loader.load(url, function (t) { t.encoding = T3.sRGBEncoding; t.anisotropy = an; t.wrapS = t.wrapT = T3.ClampToEdgeWrapping; fn(t); }, undefined, function () {}); }
     /* a foto já traz a luz: entra como cor base (emissiva) + um pouco de luz da cena para dar volume ao girar */
@@ -311,12 +311,18 @@
     var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null; if (ro) ro.observe(el); else addEventListener('resize', resize);
     resize();
 
-    var visible = true, io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }) : null; if (io) io.observe(el);
+    var visible = true, io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (visible && !raf) frame();
+      else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }) : null; if (io) io.observe(el);
 
     var clock = new T3.Clock(), raf = 0, dead = false, T = 0;
     function frame() {
-      if (dead) return; raf = requestAnimationFrame(frame);
-      var dt = Math.min(clock.getDelta(), 0.05); if (!visible) return; T += dt;
+      raf = 0;
+      if (dead || !visible) return;
+      raf = requestAnimationFrame(frame);
+      var dt = Math.min(clock.getDelta(), 0.05); T += dt;
       ex += (exTarget - ex) * (1 - Math.exp(-dt * (reduce ? 20 : 5)));
       var e = ex * ex * (3 - 2 * ex);
       layers.forEach(function (l, i) {

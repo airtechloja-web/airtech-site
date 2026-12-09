@@ -7,7 +7,7 @@ import {
   removeFromCart,
   setCartQuantity,
   updateCartBadge,
-} from "./cart-store.js?v=6";
+} from "./cart-store.js";
 
 const checkoutContent = document.querySelector("#checkout-content");
 const emptyCart = document.querySelector("#checkout-empty");

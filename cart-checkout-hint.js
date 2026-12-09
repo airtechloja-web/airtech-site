@@ -3,7 +3,7 @@ import {
   getCart,
   getCartCount,
   updateCartBadge,
-} from "./cart-store.js?v=7";
+} from "./cart-store.js";
 
 const hint = document.querySelector("[data-cart-checkout-hint]");
 const badge = document.querySelector("[data-cart-count]");

@@ -7,8 +7,8 @@ export const PRODUCT_VARIANTS = {
     titleDimensions: "31x138x188",
     descriptionWidth: "138 cm (casal)",
     oldPrice: 199991,
-    price: 69090,
-    image: "./colchao-casal-frente.png",
+    price: 49990,
+    image: "./colchao-casal-frente.jpg",
   },
   solteiro: {
     label: "Solteiro",
@@ -17,7 +17,7 @@ export const PRODUCT_VARIANTS = {
     descriptionWidth: "88 cm (solteiro)",
     oldPrice: 119991,
     price: 23090,
-    image: "./colchao-solteiro.png",
+    image: "./colchao-solteiro.jpg",
   },
 };
 

@@ -3,7 +3,7 @@ import {
   addToCart,
   formatPrice,
   updateCartBadge,
-} from "./cart-store.js?v=7";
+} from "./cart-store.js";
 
 const constructionSignCopy = document.querySelector(".product-construction__sign > span");
 if (constructionSignCopy && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -27,70 +27,68 @@ if (constructionSignCopy && !window.matchMedia("(prefers-reduced-motion: reduce)
   constructionSignCopy.classList.add("is-revealing");
 }
 
-const galleryAsset = (path) => `${path}?v=20261209-1540`;
-
 const productImagesByVariant = {
   casal: [
     {
-      src: galleryAsset("./colchao-casal-galeria-1.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-1.jpg"),
+      src: "./colchao-casal-galeria-1.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-1.jpg",
       alt: "Colchão casal Airtech Springpocket em vista diagonal",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-2.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-2.jpg"),
+      src: "./colchao-casal-galeria-2.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-2.jpg",
       alt: "Vista frontal do colchão casal Airtech Springpocket",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-3.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-3.jpg"),
+      src: "./colchao-casal-galeria-3.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-3.jpg",
       alt: "Detalhe do acabamento e do tecido lateral do colchão casal",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-4.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-4.jpg"),
+      src: "./colchao-casal-galeria-4.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-4.jpg",
       alt: "Colchão casal com indicação ilustrada de 35 cm de altura, 188 cm de comprimento e 138 cm de largura",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-5.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-5.jpg"),
+      src: "./colchao-casal-galeria-5.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-5.jpg",
       alt: "Detalhe do tecido acolchoado do colchão casal Airtech Springpocket",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-6.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-6.jpg"),
+      src: "./colchao-casal-galeria-6.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-6.jpg",
       alt: "Infográfico da tecnologia FreshTouch do colchão Airtech",
     },
   ],
   solteiro: [
     {
-      src: galleryAsset("./colchao-solteiro-galeria-1.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-solteiro-galeria-1.jpg"),
+      src: "./colchao-solteiro-galeria-1.jpg",
+      thumbnail: "./thumbnails/colchao-solteiro-galeria-1.jpg",
       alt: "Colchão solteiro Airtech Springpocket em vista diagonal",
     },
     {
-      src: galleryAsset("./colchao-solteiro-galeria-2b.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-solteiro-galeria-2b.jpg"),
+      src: "./colchao-solteiro-galeria-2b.jpg",
+      thumbnail: "./thumbnails/colchao-solteiro-galeria-2b.jpg",
       alt: "Vista frontal do colchão solteiro Airtech Springpocket",
     },
     {
-      src: galleryAsset("./colchao-solteiro-galeria-3.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-solteiro-galeria-3.jpg"),
+      src: "./colchao-solteiro-galeria-3.jpg",
+      thumbnail: "./thumbnails/colchao-solteiro-galeria-3.jpg",
       alt: "Detalhe do acabamento e do tecido lateral do colchão solteiro",
     },
     {
-      src: galleryAsset("./colchao-solteiro-galeria-4.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-solteiro-galeria-4.jpg"),
+      src: "./colchao-solteiro-galeria-4.jpg",
+      thumbnail: "./thumbnails/colchao-solteiro-galeria-4.jpg",
       alt: "Colchão solteiro com indicação ilustrada de 35 cm de altura, 188 cm de comprimento e 88 cm de largura",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-5.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-5.jpg"),
+      src: "./colchao-casal-galeria-5.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-5.jpg",
       alt: "Detalhe do tecido acolchoado do colchão Airtech Springpocket",
     },
     {
-      src: galleryAsset("./colchao-casal-galeria-6.png"),
-      thumbnail: galleryAsset("./thumbnails/colchao-casal-galeria-6.jpg"),
+      src: "./colchao-casal-galeria-6.jpg",
+      thumbnail: "./thumbnails/colchao-casal-galeria-6.jpg",
       alt: "Infográfico da tecnologia FreshTouch do colchão Airtech",
     },
   ],
