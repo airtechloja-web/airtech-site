@@ -140,7 +140,7 @@ function resizeScene() {
   canvas.height = Math.round(height * pixelRatio);
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-  const flakeCount = Math.max(120, Math.min(340, Math.round(width * height / 1100)));
+  const flakeCount = Math.max(80, Math.min(180, Math.round(width * height / 1800)));
   flakes.length = 0;
 
   for (let index = 0; index < flakeCount; index += 1) {

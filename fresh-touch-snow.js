@@ -7,7 +7,7 @@ function randomBetween(min, max) {
 
 document.querySelectorAll(".gallery-fresh-touch__snow").forEach((layer) => {
   const isLowerButton = layer.closest(".trust-badges-spacer__fresh-touch") !== null;
-  const flakeCount = isLowerButton ? 58 : 54;
+  const flakeCount = isLowerButton ? 20 : 18;
   const fragment = document.createDocumentFragment();
 
   for (let index = 0; index < flakeCount; index += 1) {
