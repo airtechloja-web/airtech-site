@@ -30,14 +30,6 @@ const deliveryPostalCodeInput = document.querySelector("#delivery-postal-code");
 let checkoutStarted = false;
 let currentStep = "identification";
 
-const BRAZIL_DDDS = new Set([
-  "11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "24", "27", "28",
-  "31", "32", "33", "34", "35", "37", "38", "41", "42", "43", "44", "45", "46", "47",
-  "48", "49", "51", "53", "54", "55", "61", "62", "63", "64", "65", "66", "67", "68",
-  "69", "71", "73", "74", "75", "77", "79", "81", "82", "83", "84", "85", "86", "87",
-  "88", "89", "91", "92", "93", "94", "95", "96", "97", "98", "99",
-]);
-
 function titleCaseName(value) {
   return value.toLocaleLowerCase("pt-BR").replace(/(^|[\s'-])([\p{L}])/gu, (_, separator, letter) =>
     `${separator}${letter.toLocaleUpperCase("pt-BR")}`);
@@ -71,15 +63,6 @@ function formatBrazilianPhone(value) {
   return `(${areaCode}) ${formattedNumber}`;
 }
 
-function isValidBrazilianPhone(value) {
-  const digits = value.replace(/\D/g, "");
-  const areaCode = digits.slice(0, 2);
-  const subscriber = digits.slice(2);
-  return BRAZIL_DDDS.has(areaCode) &&
-    ((subscriber.length === 8 && /^[2-5]\d{7}$/.test(subscriber)) ||
-      (subscriber.length === 9 && /^9\d{8}$/.test(subscriber)));
-}
-
 function formatCustomerPhoneInput(preserveCaret = false) {
   const caret = customerPhoneInput.selectionStart ?? customerPhoneInput.value.length;
   const digitsBeforeCaret = preserveCaret
@@ -97,11 +80,7 @@ function formatCustomerPhoneInput(preserveCaret = false) {
     customerPhoneInput.setSelectionRange(cursor, cursor);
   }
 
-  customerPhoneInput.setCustomValidity(
-    !customerPhoneInput.value || isValidBrazilianPhone(customerPhoneInput.value)
-      ? ""
-      : "Digite um telefone brasileiro válido com DDD.",
-  );
+  customerPhoneInput.setCustomValidity("");
 }
 
 function isValidEmail(value) {
