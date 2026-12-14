@@ -460,6 +460,46 @@ const PIX_STATUS_MAX_POLLS = 120;
 let activePixPaymentId = null;
 let pixStatusPollTimer;
 let pixChargeNeedsSupport = false;
+let pixIdempotencyKey;
+
+const PIX_IDEMPOTENCY_STORAGE_KEY = "airtech-pix-idempotency-v1";
+
+function getPixIdempotencyKey() {
+  if (pixIdempotencyKey) return pixIdempotencyKey;
+
+  let savedKey;
+  try {
+    savedKey = window.localStorage.getItem(PIX_IDEMPOTENCY_STORAGE_KEY);
+  } catch {
+    throw new Error("Não foi possível manter a segurança da tentativa Pix. Habilite o armazenamento do navegador e tente novamente.");
+  }
+
+  if (typeof savedKey === "string" &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(savedKey)) {
+    pixIdempotencyKey = savedKey;
+    return pixIdempotencyKey;
+  }
+
+  const newKey = window.crypto.randomUUID();
+  try {
+    window.localStorage.setItem(PIX_IDEMPOTENCY_STORAGE_KEY, newKey);
+  } catch {
+    throw new Error("Não foi possível salvar a chave segura da tentativa Pix. Habilite o armazenamento do navegador e tente novamente.");
+  }
+  pixIdempotencyKey = newKey;
+  return pixIdempotencyKey;
+}
+
+function clearPixIdempotencyKey() {
+  try {
+    window.localStorage.removeItem(PIX_IDEMPOTENCY_STORAGE_KEY);
+    pixIdempotencyKey = undefined;
+  } catch {
+    pixChargeNeedsSupport = true;
+    pixStatus.textContent = "Pagamento confirmado, mas não foi possível encerrar a chave local da cobrança. Contate o suporte antes de iniciar outro pedido.";
+    pixStatus.style.color = "#8a4b08";
+  }
+}
 
 function formatCpf(value) {
   return value
@@ -535,6 +575,7 @@ async function pollPixPaymentStatus(paymentId, pollCount = 0) {
     if (data.status === "paid") {
       activePixPaymentId = null;
       stopPixStatusPolling();
+      clearPixIdempotencyKey();
       for (const item of getCart()) removeFromCart(item.variant);
       updateCartBadge([]);
       window.location.assign(
@@ -593,11 +634,13 @@ async function createPixCharge(cpfValue) {
   payPixButton.disabled = true;
 
   try {
+    const idempotencyKey = getPixIdempotencyKey();
     const turnstileToken = await getTurnstileToken();
     const response = await fetch(PIX_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        idempotencyKey,
         amount,
         turnstileToken,
         items,
