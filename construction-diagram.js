@@ -69,7 +69,7 @@ async function initializeScene() {
   scenePromise = (async () => {
     try {
       await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", () => Boolean(window.THREE));
-      await loadScript(new URL("./colchao3d.js", import.meta.url).href, () => Boolean(window.Colchao3D));
+      await loadScript(new URL("./colchao3d.js?v=motion-policy-2", import.meta.url).href, () => Boolean(window.Colchao3D));
 
       sceneHost.style.pointerEvents = "auto";
       kitState = window.Colchao3D.mount(sceneHost, {

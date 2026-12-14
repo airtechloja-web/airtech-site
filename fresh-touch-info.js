@@ -77,11 +77,10 @@ function setPanelOpen(isOpen) {
   }
 
   const endFrame = isOpen ? getPanelFrame() : getCollapsedPanelFrame();
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const animation = panel.animate(
     [startFrame, endFrame],
     {
-      duration: reducedMotion ? 1 : 420,
+      duration: 420,
       easing: "cubic-bezier(.22,1,.36,1)",
     },
   );

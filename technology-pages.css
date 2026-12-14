@@ -178,7 +178,3 @@
   .tech-footer__brand { font-size: 12px; }
   .tech-footer__brand img { width: 24px; height: 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tech-hero__copy, .tech-visual { animation: none; }
-  .tech-cta, .tech-text-link span, .tech-switcher a { transition: none; }
-}

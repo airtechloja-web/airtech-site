@@ -1,6 +1,5 @@
 const flakes = ["❄", "❅", "❆"];
 const colors = ["#72baf0", "#8bc8f5", "#5ca9e6", "#b3e1ff"];
-
 function randomBetween(min, max) {
   return min + Math.random() * (max - min);
 }

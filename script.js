@@ -6,7 +6,7 @@ import {
 } from "./cart-store.js";
 
 const constructionSignCopy = document.querySelector(".product-construction__sign > span");
-if (constructionSignCopy && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (constructionSignCopy) {
   let letterIndex = 0;
   for (const child of [...constructionSignCopy.childNodes]) {
     if (child.nodeType === Node.TEXT_NODE) {
@@ -159,7 +159,7 @@ function showImage(index, direction = 0) {
     incomingImage.decode().then(() => {
       if (transitionToken !== galleryTransitionToken) return;
 
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 180 : 560;
+      const duration = 560;
       const slideDistance = heroImageWrap.clientWidth;
       heroImage.src = incomingImage.src;
       heroImage.alt = currentImages[nextImage].alt;
@@ -334,8 +334,7 @@ function scrollToReview(index) {
     return;
   }
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duration = reducedMotion ? 420 : Math.min(680, Math.max(480, Math.abs(distance) * 0.58));
+  const duration = Math.min(680, Math.max(480, Math.abs(distance) * 0.58));
   const startedAt = performance.now();
   reviewScrollStart = start;
   reviewList.classList.add("is-animating");
@@ -417,11 +416,10 @@ function showCertification(index) {
   certificationTrack.getAnimations().forEach((animation) => animation.cancel());
   certificationTrack.style.transform = nextTransform;
   if (previousTransform !== nextTransform) {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     certificationTrack.animate(
       [{ transform: previousTransform }, { transform: nextTransform }],
       {
-        duration: reducedMotion ? 420 : 680,
+        duration: 680,
         easing: "cubic-bezier(.22,1,.36,1)",
       },
     );
@@ -483,8 +481,6 @@ certificationCards.forEach((card, index) => {
 showCertification(0);
 
 function animateCartAdd(sourceButton) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   const badge = document.querySelector("[data-cart-count]");
   if (!badge) return;
 

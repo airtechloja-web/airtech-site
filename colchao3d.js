@@ -100,7 +100,6 @@
     var el = typeof target === 'string' ? document.querySelector(target) : target;
     if (!el) { console.warn('Colchao3D: container não encontrado'); return null; }
     opts = Object.assign({ exploded: true, autoRotate: true, fallbackImage: null, textures: null, width: 3.4, depth: 2.345 }, opts || {});
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var W = opts.width, D = opts.depth, GAP = 0.14;
 
     var renderer;
@@ -202,7 +201,7 @@
     var btn = document.createElement('button'); btn.type = 'button';
     btn.style.cssText = 'position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(8,30,60,.55);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px)';
     el.appendChild(btn);
-    var exTarget = opts.exploded ? 1 : 0, ex = (opts.intro !== false && !reduce && exTarget) ? 0 : exTarget;
+    var exTarget = opts.exploded ? 1 : 0, ex = (opts.intro !== false && exTarget) ? 0 : exTarget;
     var layerSeparation = 0.09, layerScale = 1.08;
     function label() { btn.textContent = exTarget ? 'Montar colchão' : 'Explodir camadas'; }
     function toggle(v) { exTarget = typeof v === 'boolean' ? (v ? 1 : 0) : (exTarget ? 0 : 1); label(); }
@@ -323,21 +322,21 @@
       if (dead || !visible) return;
       raf = requestAnimationFrame(frame);
       var dt = Math.min(clock.getDelta(), 0.05); T += dt;
-      ex += (exTarget - ex) * (1 - Math.exp(-dt * (reduce ? 20 : 5)));
+      ex += (exTarget - ex) * (1 - Math.exp(-dt * 5));
       var e = ex * ex * (3 - 2 * ex);
       layers.forEach(function (l, i) {
         var q = Math.max(0, Math.min(1, (ex - i * 0.07) / 0.72)); q = q * q * (3 - 2 * q);
-        var settle = 1 - Math.exp(-dt * (reduce ? 20 : 6));
+        var settle = 1 - Math.exp(-dt * 6);
         l.selectionOffset += (l.selectionOffsetTarget - l.selectionOffset) * settle;
         l.selectionScale += (l.selectionScaleTarget - l.selectionScale) * settle;
-        l.o.position.y = l.y0 + (l.y1 - l.y0) * q + l.selectionOffset + (reduce ? 0 : Math.sin(T * 0.9 + i * 1.7) * 0.012 * ex);
+        l.o.position.y = l.y0 + (l.y1 - l.y0) * q + l.selectionOffset + Math.sin(T * 0.9 + i * 1.7) * 0.012 * ex;
         l.o.scale.setScalar(l.selectionScale);
-        l.o.rotation.y = reduce ? 0 : Math.sin(T * 0.35 + i * 1.3) * 0.035 * ex;
+        l.o.rotation.y = Math.sin(T * 0.35 + i * 1.3) * 0.035 * ex;
       });
       shadow.position.y = layers[0].o.position.y - 0.3; glow.position.y = shadow.position.y - 0.01;
       if (!pointerIds().length) {
         idle += dt;
-        if (opts.autoRotate && !reduce && idle > 3) {
+        if (opts.autoRotate && idle > 3) {
           yawRotation.setFromAxisAngle(worldUp, dt * 0.12);
           orbit.premultiply(yawRotation).normalize();
         }
