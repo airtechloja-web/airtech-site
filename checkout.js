@@ -23,8 +23,128 @@ const checkoutTitle = document.querySelector("#checkout-title");
 const checkoutIntro = document.querySelector("#checkout-intro");
 const identificationForm = document.querySelector("#identification-form");
 const deliveryForm = document.querySelector("#delivery-form");
+const customerNameInput = document.querySelector("#customer-name");
+const customerPhoneInput = document.querySelector("#customer-phone");
+const customerEmailInput = document.querySelector("#customer-email");
+const deliveryPostalCodeInput = document.querySelector("#delivery-postal-code");
 let checkoutStarted = false;
 let currentStep = "identification";
+
+const BRAZIL_DDDS = new Set([
+  "11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "24", "27", "28",
+  "31", "32", "33", "34", "35", "37", "38", "41", "42", "43", "44", "45", "46", "47",
+  "48", "49", "51", "53", "54", "55", "61", "62", "63", "64", "65", "66", "67", "68",
+  "69", "71", "73", "74", "75", "77", "79", "81", "82", "83", "84", "85", "86", "87",
+  "88", "89", "91", "92", "93", "94", "95", "96", "97", "98", "99",
+]);
+
+function titleCaseName(value) {
+  return value.toLocaleLowerCase("pt-BR").replace(/(^|[\s'-])([\p{L}])/gu, (_, separator, letter) =>
+    `${separator}${letter.toLocaleUpperCase("pt-BR")}`);
+}
+
+function formatPostalCode(value) {
+  const digits = value.replace(/\D/g, "").slice(0, 8);
+  return digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
+}
+
+function applyTitleCase(input) {
+  input.addEventListener("input", () => {
+    const caret = input.selectionStart ?? input.value.length;
+    const formattedPrefix = titleCaseName(input.value.slice(0, caret));
+    input.value = titleCaseName(input.value);
+    input.setSelectionRange(formattedPrefix.length, formattedPrefix.length);
+  });
+}
+
+function formatBrazilianPhone(value) {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  if (digits.length <= 2) return digits ? `(${digits}` : "";
+
+  const areaCode = digits.slice(0, 2);
+  const localNumber = digits.slice(2);
+  const mobile = digits.length > 10;
+  const groupSize = mobile ? 5 : 4;
+  const formattedNumber = localNumber.length > groupSize
+    ? `${localNumber.slice(0, groupSize)}-${localNumber.slice(groupSize)}`
+    : localNumber;
+  return `(${areaCode}) ${formattedNumber}`;
+}
+
+function isValidBrazilianPhone(value) {
+  const digits = value.replace(/\D/g, "");
+  const areaCode = digits.slice(0, 2);
+  const subscriber = digits.slice(2);
+  return BRAZIL_DDDS.has(areaCode) &&
+    ((subscriber.length === 8 && /^[2-5]\d{7}$/.test(subscriber)) ||
+      (subscriber.length === 9 && /^9\d{8}$/.test(subscriber)));
+}
+
+function formatCustomerPhoneInput(preserveCaret = false) {
+  const caret = customerPhoneInput.selectionStart ?? customerPhoneInput.value.length;
+  const digitsBeforeCaret = preserveCaret
+    ? customerPhoneInput.value.slice(0, caret).replace(/\D/g, "").length
+    : 0;
+  customerPhoneInput.value = formatBrazilianPhone(customerPhoneInput.value);
+
+  if (preserveCaret) {
+    let cursor = 0;
+    let digitsSeen = 0;
+    while (cursor < customerPhoneInput.value.length && digitsSeen < digitsBeforeCaret) {
+      if (/\d/.test(customerPhoneInput.value[cursor])) digitsSeen += 1;
+      cursor += 1;
+    }
+    customerPhoneInput.setSelectionRange(cursor, cursor);
+  }
+
+  customerPhoneInput.setCustomValidity(
+    !customerPhoneInput.value || isValidBrazilianPhone(customerPhoneInput.value)
+      ? ""
+      : "Digite um telefone brasileiro válido com DDD.",
+  );
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+}
+
+function formatCardNumber(value) {
+  const digits = value.replace(/\D/g, "").slice(0, 19);
+  return digits.match(/.{1,4}/g)?.join(" ") || "";
+}
+
+function formatCardExpiry(value) {
+  const digits = value.replace(/\D/g, "").slice(0, 4);
+  return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+}
+
+function isValidCardNumber(value) {
+  const digits = value.replace(/\D/g, "");
+  if (!/^\d{13,19}$/.test(digits) || /^(\d)\1+$/.test(digits)) return false;
+
+  let sum = 0;
+  let doubleDigit = false;
+  for (let index = digits.length - 1; index >= 0; index -= 1) {
+    let digit = Number(digits[index]);
+    if (doubleDigit) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+    doubleDigit = !doubleDigit;
+  }
+  return sum % 10 === 0;
+}
+
+function isValidCardExpiry(value) {
+  const match = value.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+  if (!match) return false;
+  const month = Number(match[1]);
+  const year = 2000 + Number(match[2]);
+  const now = new Date();
+  return year > now.getFullYear() ||
+    (year === now.getFullYear() && month >= now.getMonth() + 1);
+}
 
 function createTextElement(tagName, className, text) {
   const element = document.createElement(tagName);
@@ -163,11 +283,51 @@ document.querySelector("#start-checkout").addEventListener("click", () => {
   checkoutStarted = true;
   showCheckoutStep("identification");
   renderCart();
-  document.querySelector("#customer-name").focus();
+  customerNameInput.focus();
+});
+
+applyTitleCase(customerNameInput);
+customerNameInput.addEventListener("input", () => {
+  customerNameInput.setCustomValidity(
+    customerNameInput.value.trim().length >= 2 ? "" : "Digite seu nome completo.",
+  );
+});
+
+customerPhoneInput.addEventListener("input", () => {
+  formatCustomerPhoneInput(true);
+});
+customerPhoneInput.addEventListener("change", () => formatCustomerPhoneInput());
+customerPhoneInput.addEventListener("blur", () => formatCustomerPhoneInput());
+
+customerEmailInput.addEventListener("input", () => {
+  customerEmailInput.setCustomValidity(
+    !customerEmailInput.value || isValidEmail(customerEmailInput.value)
+      ? ""
+      : "Digite um e-mail válido, como nome@dominio.com.br.",
+  );
+});
+
+for (const selector of [
+  "#delivery-street",
+  "#delivery-neighborhood",
+  "#delivery-complement",
+  "#delivery-city",
+]) {
+  applyTitleCase(document.querySelector(selector));
+}
+
+formatDigitsInput(deliveryPostalCodeInput, formatPostalCode);
+deliveryPostalCodeInput.addEventListener("input", () => {
+  const valid = /^\d{5}-\d{3}$/.test(deliveryPostalCodeInput.value);
+  deliveryPostalCodeInput.setCustomValidity(
+    !deliveryPostalCodeInput.value || valid ? "" : "Digite um CEP válido com 8 números.",
+  );
 });
 
 identificationForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  formatCustomerPhoneInput();
+  if (!identificationForm.reportValidity()) return;
   showCheckoutStep("delivery");
   document.querySelector("#delivery-street").focus();
 });
@@ -433,9 +593,9 @@ async function createPixCharge(cpfValue) {
   }
 
   const amount = getCartTotal(cartItems);
-  const customerName = document.querySelector("#customer-name")?.value?.trim() || "Cliente";
-  const customerPhone = document.querySelector("#customer-phone")?.value?.trim() || "";
-  const customerEmail = document.querySelector("#customer-email")?.value?.trim() || "cliente@airtechloja.site";
+  const customerName = customerNameInput.value.trim();
+  const customerPhone = customerPhoneInput.value.trim();
+  const customerEmail = customerEmailInput.value.trim();
   const items = cartItems.map((item) => {
     return {
       variant: item.variant,
@@ -581,7 +741,7 @@ let cardStatusPollTimer;
 let cardChargeNeedsSupport = false;
 
 function clearCardFields() {
-  for (const selector of ["#card-holder-name", "#card-number", "#card-exp-month", "#card-exp-year", "#card-cvv"]) {
+  for (const selector of ["#card-holder-name", "#card-number", "#card-expiry", "#card-cvv"]) {
     const input = document.querySelector(selector);
     if (input) input.value = "";
   }
@@ -628,27 +788,58 @@ async function loadCaktoSdk() {
 }
 
 function getCardData() {
+  const expiry = document.querySelector("#card-expiry").value;
+  const [expMonth, expYear] = expiry.split("/");
   const card = {
     holderName: document.querySelector("#card-holder-name").value.trim(),
     cardNumber: document.querySelector("#card-number").value.replace(/\D/g, ""),
-    expMonth: document.querySelector("#card-exp-month").value.padStart(2, "0"),
-    expYear: document.querySelector("#card-exp-year").value,
+    expMonth,
+    expYear: expYear ? `20${expYear}` : "",
     cvv: document.querySelector("#card-cvv").value,
   };
   const month = Number(card.expMonth);
-  const fullYear = card.expYear.length === 2 ? Number(`20${card.expYear}`) : Number(card.expYear);
-  if (!/^\d{12,19}$/.test(card.cardNumber) ||
+  const fullYear = Number(card.expYear);
+  if (!isValidCardNumber(card.cardNumber) ||
       !Number.isInteger(month) || month < 1 || month > 12 ||
-      !Number.isInteger(fullYear) || fullYear < new Date().getFullYear() ||
+      !Number.isInteger(fullYear) ||
+      !isValidCardExpiry(expiry) ||
       !/^\d{3,4}$/.test(card.cvv) ||
       card.holderName.length < 2) {
     throw new Error("Confira os dados do cartão e tente novamente.");
   }
-  if (fullYear === new Date().getFullYear() && month < new Date().getMonth() + 1) {
-    throw new Error("O cartão informado está vencido.");
-  }
   return card;
 }
+
+const cardNumberInput = document.querySelector("#card-number");
+const cardExpiryInput = document.querySelector("#card-expiry");
+const cardCvvInput = document.querySelector("#card-cvv");
+
+formatDigitsInput(cardNumberInput, formatCardNumber);
+cardNumberInput.addEventListener("input", () => {
+  cardNumberInput.setCustomValidity(
+    !cardNumberInput.value || isValidCardNumber(cardNumberInput.value)
+      ? ""
+      : "Digite um número de cartão completo e válido.",
+  );
+});
+
+formatDigitsInput(cardExpiryInput, formatCardExpiry);
+cardExpiryInput.addEventListener("input", () => {
+  cardExpiryInput.setCustomValidity(
+    !cardExpiryInput.value || isValidCardExpiry(cardExpiryInput.value)
+      ? ""
+      : "Digite uma validade futura no formato MM/AA.",
+  );
+});
+
+formatDigitsInput(cardCvvInput, (value) => value.replace(/\D/g, "").slice(0, 4));
+cardCvvInput.addEventListener("input", () => {
+  cardCvvInput.setCustomValidity(
+    !cardCvvInput.value || /^\d{3,4}$/.test(cardCvvInput.value)
+      ? ""
+      : "Digite o código de segurança de 3 ou 4 números.",
+  );
+});
 
 function stopCardStatusPolling() {
   window.clearTimeout(cardStatusPollTimer);

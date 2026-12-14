@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="./styles.css" />
-    <script type="module" src="./checkout.js"></script>
+    <link rel="stylesheet" href="./styles.css?v=motion-policy-2" />
+    <script type="module" src="./checkout.js?v=phone-mask-2"></script>
     <script type="module" src="./cart-promo-notice.js"></script>
   </head>
   <body>
@@ -75,7 +75,6 @@
           <section class="checkout-step" data-checkout-step="identification" aria-labelledby="identification-title">
             <h2 id="identification-title">1. Identificação</h2>
             <p class="checkout-step__intro">Informe seus dados para o pedido.</p>
-            <p class="checkout-step__intro">Nome, telefone, e-mail, CPF e endereço serão usados para processar e entregar o pedido e poderão ser compartilhados com o processador de pagamento. Esses dados ficam associados ao pedido; o CPF será apagado até 30 dias após o encerramento registrado. A Airtech não recebe nem armazena os dados brutos do cartão.</p>
             <form id="identification-form" class="checkout-form">
               <label class="checkout-field checkout-field--full" for="customer-name">
                 Nome completo
@@ -83,11 +82,11 @@
               </label>
               <label class="checkout-field" for="customer-phone">
                 Número de telefone
-                <input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="(?:[0-9]|\s|\+|\(|\)|-){10,20}" title="Digite um telefone com DDD." required />
+                <input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="(11) 99999-9999" required />
               </label>
               <label class="checkout-field" for="customer-email">
                 E-mail
-                <input id="customer-email" name="email" type="email" autocomplete="email" required />
+                <input id="customer-email" name="email" type="email" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" required />
               </label>
               <div class="checkout-form__actions checkout-field--full">
                 <button class="checkout-next-button" type="submit">Continuar para entrega</button>
@@ -108,12 +107,12 @@
                 <input id="delivery-neighborhood" name="neighborhood" type="text" autocomplete="address-level3" required />
               </label>
               <label class="checkout-field" for="delivery-complement">
-                Complemento <span>(opcional)</span>
+                Complemento (opcional)
                 <input id="delivery-complement" name="complement" type="text" autocomplete="address-line2" />
               </label>
               <label class="checkout-field" for="delivery-postal-code">
                 CEP
-                <input id="delivery-postal-code" name="postalCode" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}-?[0-9]{3}" maxlength="9" placeholder="00000-000" title="Digite um CEP válido com 8 números." required />
+                <input id="delivery-postal-code" name="postalCode" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}-[0-9]{3}" maxlength="9" placeholder="00000-000" title="Digite um CEP válido com 8 números." required />
               </label>
               <label class="checkout-field" for="delivery-city">
                 Cidade
@@ -144,56 +143,29 @@
           <section class="checkout-step" data-checkout-step="payment" aria-labelledby="payment-title" hidden>
             <h2 id="payment-title" tabindex="-1">3. Pagamento</h2>
             <p class="checkout-step__intro">Escolha uma forma de pagamento.</p>
-            <p class="checkout-step__intro">O CPF também é solicitado para identificação e liberação do pedido.</p>
-            <label class="pix-cpf-field" for="pix-cpf">
-              CPF do comprador:
-              <input
-                id="pix-cpf"
-                name="pixCpf"
-                type="text"
-                inputmode="numeric"
-                autocomplete="off"
-                maxlength="14"
-                placeholder="000.000.000-00"
-                aria-describedby="pix-cpf-help"
-                required
-              />
-            </label>
-            <p class="pix-cpf-help" id="pix-cpf-help">O CPF é enviado ao processador escolhido e guardado junto ao pedido; será apagado até 30 dias após o encerramento registrado.</p>
-            <div class="checkout-turnstile-field" id="checkout-turnstile" aria-label="Verificação anti-fraude"></div>
             <div class="checkout-payment-options">
-              <section class="checkout-payment-option checkout-payment-option--card" aria-label="Pagamento com cartão de crédito">
-                <h3>Cartão de crédito</h3>
-                <form id="card-payment-form" class="checkout-form" autocomplete="off">
-                  <label class="checkout-field checkout-field--full" for="card-holder-name">
-                    Nome impresso no cartão
-                    <input id="card-holder-name" type="text" autocomplete="off" maxlength="100" required />
-                  </label>
-                  <label class="checkout-field checkout-field--full" for="card-number">
-                    Número do cartão
-                    <input id="card-number" type="text" inputmode="numeric" autocomplete="off" maxlength="23" pattern="[0-9 ]{12,23}" required />
-                  </label>
-                  <label class="checkout-field" for="card-exp-month">
-                    Mês de validade
-                    <input id="card-exp-month" type="text" inputmode="numeric" autocomplete="off" maxlength="2" pattern="0[1-9]|1[0-2]" placeholder="MM" required />
-                  </label>
-                  <label class="checkout-field" for="card-exp-year">
-                    Ano de validade
-                    <input id="card-exp-year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="AAAA" required />
-                  </label>
-                  <label class="checkout-field" for="card-cvv">
-                    Código de segurança
-                    <input id="card-cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{3,4}" required />
-                  </label>
-                  <div class="checkout-form__actions checkout-field--full">
-                    <button class="checkout-next-button" id="pay-card" type="submit" disabled>Pagar com cartão</button>
-                  </div>
-                </form>
-                <p class="pix-payment-status" id="card-payment-status" role="status" aria-live="polite" hidden></p>
-              </section>
               <section class="checkout-payment-option checkout-payment-option--pix" aria-label="Pagamento via Pix">
-                <img class="checkout-pix-logo" src="./pix-logo.png" alt="Pix" loading="lazy" decoding="async" />
-                <button class="checkout-next-button" id="pay-pix" type="button" disabled>Pagar no Pix</button>
+                <div class="checkout-payment-option__heading checkout-payment-option__heading--pix">
+                  <img class="checkout-pix-logo" src="./pix-logo.png" alt="Pix" loading="lazy" decoding="async" />
+                  <p>Informe o CPF do titular para gerar seu QR Code.</p>
+                </div>
+                <label class="pix-cpf-field" for="pix-cpf">
+                  CPF do comprador
+                  <input
+                    id="pix-cpf"
+                    name="pixCpf"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="14"
+                    placeholder="000.000.000-00"
+                    aria-describedby="pix-cpf-help"
+                    required
+                  />
+                </label>
+                <p class="pix-cpf-help" id="pix-cpf-help">O CPF é necessário para identificar o titular do pagamento e do pedido.</p>
+                <div class="checkout-turnstile-field" id="checkout-turnstile" aria-label="Verificação anti-fraude"></div>
+                <button class="checkout-next-button pix-generate-button" id="pay-pix" type="button" disabled>Gerar QR CODE</button>
                 <p class="pix-payment-status" id="pix-payment-status" role="status" aria-live="polite" hidden></p>
                 <div class="pix-payment-result" id="pix-payment-result" hidden>
                   <img class="pix-payment-result__qr" id="pix-payment-qr" alt="QR Code Pix para pagamento" hidden />
@@ -202,9 +174,43 @@
                   <button class="checkout-next-button" id="pix-copy-code" type="button">Copiar código Pix</button>
                 </div>
               </section>
+              <section class="checkout-payment-option checkout-payment-option--card" aria-label="Pagamento com cartão de crédito">
+                <h3>Cartão de crédito</h3>
+                <form id="card-payment-form" class="checkout-form" autocomplete="off">
+                  <label class="checkout-field checkout-field--full card-field" for="card-holder-name">
+                    Nome impresso no cartão
+                    <input id="card-holder-name" type="text" autocomplete="off" maxlength="100" required />
+                  </label>
+                  <label class="checkout-field checkout-field--full card-field" for="card-number">
+                    Número do cartão
+                    <input id="card-number" type="text" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="0000 0000 0000 0000" required />
+                  </label>
+                  <label class="checkout-field card-field" for="card-expiry">
+                    Validade
+                    <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" required />
+                  </label>
+                  <label class="checkout-field card-field" for="card-cvv">
+                    Código de segurança
+                    <input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVV" required />
+                  </label>
+                  <div class="checkout-form__actions checkout-field--full">
+                    <button class="checkout-next-button" id="pay-card" type="submit" disabled>Pagar com cartão</button>
+                  </div>
+                </form>
+                <p class="pix-payment-status" id="card-payment-status" role="status" aria-live="polite" hidden></p>
+              </section>
             </div>
             <div class="checkout-form__actions">
               <button class="checkout-previous-button" type="button" data-go-to="delivery">Voltar para entrega</button>
+            </div>
+            <div class="checkout-security-badge" role="note" aria-label="Pagamento 100% Seguro">
+              <span class="checkout-security-badge__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M16 3.5 26 7v7.4c0 6.4-4.1 11.5-10 14.1C10.1 25.9 6 20.8 6 14.4V7l10-3.5Z" />
+                  <path d="m11.5 15.8 3.1 3.1 6.2-6.4" />
+                </svg>
+              </span>
+              <span>Pagamento 100% Seguro</span>
             </div>
           </section>
         </div>
